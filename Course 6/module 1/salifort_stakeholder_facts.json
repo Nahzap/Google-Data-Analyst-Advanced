@@ -1,0 +1,30 @@
+{
+  "n_model": 11991,
+  "leave_rate": 0.1660411975648403,
+  "champion": "Random Forest",
+  "val_f1": {
+    "LogReg": 0.3722627737226277,
+    "Decision Tree": 0.9501385041551247,
+    "Random Forest": 0.9568845618915159,
+    "XGBoost": 0.9544827586206897
+  },
+  "test_f1": 0.9552549427679501,
+  "test_recall": 0.9216867469879518,
+  "test_precision": 0.9913606911447084,
+  "test_auc": 0.9812164658634538,
+  "tn": 2496,
+  "fp": 4,
+  "fn": 39,
+  "tp": 459,
+  "mcnemar_p": 0.7518296340458492,
+  "p_satisfaction": 1.1939538440388704e-228,
+  "p_hours": 2.2679467569333244e-10,
+  "ablation_f1": 0.9317023445463812,
+  "top_rf": [
+    "satisfaction_level",
+    "number_project",
+    "tenure",
+    "average_monthly_hours",
+    "last_evaluation"
+  ]
+}

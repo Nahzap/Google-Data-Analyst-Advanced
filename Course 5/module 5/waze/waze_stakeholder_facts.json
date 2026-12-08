@@ -1,0 +1,24 @@
+{
+  "n_model": 14299,
+  "churn_rate": 0.17735505979439123,
+  "champion": "XGBoost",
+  "val_recall_rf": 0.13214990138067062,
+  "val_recall_xgb": 0.19723865877712032,
+  "test_recall": 0.1913214990138067,
+  "test_precision": 0.35661764705882354,
+  "test_f1": 0.2490372272143774,
+  "test_accuracy": 0.7954545454545454,
+  "tn": 2178,
+  "fp": 175,
+  "fn": 410,
+  "tp": 97,
+  "mcnemar_p": 0.1389052348020786,
+  "activity_welch_p": 0.0,
+  "top_features_rf": [
+    "activity_days",
+    "n_days_after_onboarding",
+    "km_per_hour",
+    "total_sessions_per_day",
+    "duration_minutes_drives"
+  ]
+}
