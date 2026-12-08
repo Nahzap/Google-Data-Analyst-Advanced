@@ -1,36 +1,100 @@
 # Google Advanced Data Analytics
 
 Portfolio del certificado profesional **Google Advanced Data Analytics** (Coursera).  
-Notebooks, análisis, pruebas de hipótesis, modelos de machine learning y entregables PACE para los proyectos Automatidata (NYC TLC), TikTok y Waze, más el capstone de Salifort Motors.
+Notebooks, pruebas de hipótesis, ANOVA / ANCOVA / MANOVA / MANCOVA, regresión, XGBoost y proyectos Automatidata · TikTok · Waze · Salifort.
 
-> Datasets gigantes de Tableau / EDA masiva y artefactos `.pickle` de modelos entrenados **no** están en el repo (pesan demasiado). Los notebooks y CSVs de trabajo sí.
+> Datasets gigantes de Tableau y artefactos `.pickle` de modelos **no** están en el repo. Los notebooks y CSVs de trabajo sí.
 
 ---
 
-## Snapshots principales
+## Course 3 — Hypothesis testing & p-values
 
-### Metodología PACE
-![PACE framework](snapshots/01_pace_framework.jpg)
+AQI EPA: tests de una y dos muestras, α = 0.05, y decisión rechazo / no rechazo.
 
-### TikTok — hypothesis test (verified vs not verified)
-![TikTok hypothesis test](snapshots/02_tiktok_hypothesis_test.png)
+| p-values vs α | LA vs resto CA | Michigan vs umbral | AQI nacional |
+|---|---|---|---|
+| ![p-values](snapshots/10_c3_pvalue_summary.png) | ![LA vs CA](snapshots/11_c3_pvalue_la_vs_ca.png) | ![Michigan](snapshots/12_c3_pvalue_michigan.png) | ![AQI](snapshots/13_c3_aqi_national.png) |
 
-### NYC TLC — distribución de tarifas (card vs cash)
-![NYC taxi fare density](snapshots/03_nyc_taxi_fare_density.png)
+Stakeholder A/B (TikTok / NYC TLC / Waze):
 
-### Waze — recomendaciones a leadership
-![Waze recommendations](snapshots/04_waze_recommendations.png)
+| TikTok verified | NYC fare density | Waze recommendations |
+|---|---|---|
+| ![TikTok](snapshots/02_tiktok_hypothesis_test.png) | ![NYC](snapshots/03_nyc_taxi_fare_density.png) | ![Waze](snapshots/04_waze_recommendations.png) |
 
-### Waze — densidad de drives por device
-![Waze drives density](snapshots/05_waze_drives_density.png)
+---
 
-### End-of-course ML (Course 5) — PACE / Construct / Execute
+## Course 4 — ANOVA · ANCOVA · MANOVA · MANCOVA
+
+### ANOVA (one-way + Tukey HSD)
+Sales ~ TV budget: boxplots, gaps pairwise y diagnósticos de residuales.
+
+| Sales by TV / Influencer | Tukey HSD (95% CI) | Residuals / Q-Q |
+|---|---|---|
+| ![ANOVA boxplots](snapshots/14_c4_anova_boxplots.png) | ![Tukey](snapshots/15_c4_anova_tukey.png) | ![Residuals](snapshots/16_c4_anova_residuals.png) |
+
+### ANCOVA (controlando Radio)
+Los gaps de TV se reducen al fijar Radio, pero siguen siendo reales.
+
+| Raw vs adjusted gaps | Adjusted means |
+|---|---|
+| ![ANCOVA gaps](snapshots/17_c4_ancova_raw_vs_adj.png) | ![ANCOVA means](snapshots/18_c4_ancova_adjusted_means.png) |
+
+### MANOVA / MANCOVA (vector de outcomes)
+Perfil multivariante Sales · Radio · Social_Media por nivel de TV.
+
+| MANOVA profile (z) | MANOVA boxplots | MANCOVA adjusted means |
+|---|---|---|
+| ![MANOVA](snapshots/19_c4_manova_profile.png) | ![MANOVA boxes](snapshots/20_c4_manova_boxplots.png) | ![MANCOVA](snapshots/21_c4_mancova_adjusted.png) |
+
+### Regresión lineal / logística
+Linealidad, residuales SLR y curva logística + ROC (satisfacción aérea).
+
+| MLR linearity | SLR residuals | Logit curve | Confusion + ROC |
+|---|---|---|---|
+| ![MLR](snapshots/22_c4_mlr_linearity.png) | ![SLR](snapshots/23_c4_slr_residuals.png) | ![Logit](snapshots/24_c4_logit_curve.png) | ![ROC](snapshots/25_c4_logit_roc.png) |
+
+---
+
+## Course 5 — XGBoost · árboles · churn / tips
+
+### XGBoost (guide + airline activity)
+Tuning, confusion matrices, árboles del booster y flujo de decisión.
+
+| Confusion matrices (thresholds) | F1 vs depth / η | Booster trees |
+|---|---|---|
+| ![XGB CM](snapshots/26_c5_xgb_confusion.png) | ![Tuning](snapshots/27_c5_xgb_tuning.png) | ![Trees](snapshots/28_c5_xgb_trees.png) |
+
+| XGBoost decision flow | Decision boundary | Decision tree graphic |
+|---|---|---|
+| ![Flow](snapshots/29_c5_xgb_flow.png) | ![Boundary](snapshots/30_c5_xgb_boundary.png) | ![Tree](snapshots/31_c5_decision_tree.png) |
+
+![Confusion matrix notebook](snapshots/32_c5_confusion_matrix.png)
+
+### End-of-course ML storyboards
+| Waze churn (RF vs XGB) | Automatidata tips |
+|---|---|
+| ![Waze XGB](snapshots/33_c5_waze_xgb_storyboard.png) | ![Automatidata](snapshots/34_c5_auto_storyboard.png) |
+
+PACE / Construct / Execute:
+
 | Automatidata | TikTok | Waze |
 |---|---|---|
 | ![Automatidata PACE](snapshots/06_automatidata_pace.png) | ![TikTok Construct](snapshots/08_tiktok_ml_construct.png) | ![Waze Execute](snapshots/07_waze_ml_execute.png) |
 
-### Decision tree (Course 5)
-![Decision tree](snapshots/09_decision_tree.png)
+---
+
+## Course 6 — Capstone Salifort Motors
+
+Retención de empleados: EDA de turnover y ladder LogReg → DT → RF → **XGBoost**.
+
+| EDA turnover | Stakeholder storyboard (XGB champion) |
+|---|---|
+| ![Salifort EDA](snapshots/36_c6_salifort_eda.png) | ![Salifort dashboard](snapshots/35_c6_salifort_dashboard.png) |
+
+---
+
+## Metodología PACE
+![PACE framework](snapshots/01_pace_framework.jpg)
 
 ---
 
@@ -38,49 +102,22 @@ Notebooks, análisis, pruebas de hipótesis, modelos de machine learning y entre
 
 | Carpeta | Contenido |
 |---|---|
-| `Course 1/` | Foundations — propuestas, datos base (Automatidata / TikTok / Waze) |
+| `Course 1/` | Foundations — propuestas, datos base |
 | `Course 2/` | Python + EDA (Tableau pesado excluido) |
-| `Course 3/` | Insights, visualizaciones y A/B / hypothesis tests + snapshots stakeholder |
-| `Course 4/` | Statistics & regression (regresión lineal/logística, proyectos de curso) |
-| `Course 5/` | Machine learning — Naive Bayes, K-means, árboles, Random Forest, XGBoost + labs de fin de curso |
-| `Course 6/` | Capstone Salifort Motors — retención de empleados |
-| `snapshots/` | Imágenes clave para este README |
-
----
-
-## Proyectos destacados
-
-### Automatidata · NYC TLC
-- EDA de viajes, A/B test de tarifas, regresión y **Random Forest / XGBoost** para predecir propinas generosas (≥ 20%).
-- Lab principal: `Course 5/module 5/automatidata/`
-
-### TikTok
-- Claims vs opinions, hypothesis testing de views, y modelos ML para clasificación de claims.
-- Lab principal: `Course 5/module 5/tik tok/`
-
-### Waze
-- Churn de usuarios, hypothesis test por device, y modelos **RF + XGBoost** de retención.
-- Lab principal: `Course 5/module 5/waze/`
-
-### Capstone · Salifort Motors
-- Predicción de turnover con árboles, Random Forest y XGBoost sobre survey HR.
-- Lab: `Course 6/module 1/`
+| `Course 3/` | Insights, A/B y hypothesis tests / p-values |
+| `Course 4/` | ANOVA · ANCOVA · MANOVA · MANCOVA · regresión |
+| `Course 5/` | Naive Bayes, K-means, árboles, RF, **XGBoost** + labs |
+| `Course 6/` | Capstone Salifort Motors |
+| `snapshots/` | Galería de este README (+ figuras extra exportadas de notebooks) |
 
 ---
 
 ## Stack
 
-- Python, pandas, NumPy, matplotlib/seaborn  
-- scikit-learn, XGBoost  
-- Jupyter notebooks (versión oficial + `enhanced`)  
-- Framework **PACE** (Plan · Analyze · Construct · Execute)
+Python · pandas · NumPy · matplotlib/seaborn · statsmodels · scikit-learn · XGBoost · Jupyter (`enhanced` + oficial) · framework **PACE**
 
----
+## Qué quedó fuera
 
-## Qué quedó fuera (a propósito)
-
-- CSVs/ZIPs de Tableau y datasets EDA de cientos de MB en `Course 2/`
-- Modelos serializados (`.pickle`, `.sav`) — se regeneran ejecutando los notebooks
-- Entorno local `.venv/`
-
-Si necesitas los datasets excluidos para reproducir algo concreto, están documentados en los notebooks correspondientes.
+- CSVs/ZIPs gigantes de Tableau en `Course 2/`
+- Modelos `.pickle` / `.sav` (se regeneran desde notebooks)
+- `.venv/`
